@@ -8,3 +8,25 @@ figure = px.pie(données, values='qte', names='region', title='quantité vendue 
 figure.write_html('ventes-par-region.html')
 
 print('ventes-par-région.html généré avec succès !')
+
+# a. les ventes par produit
+
+ventes_produit = données.groupby('produit', as_index=False)['qte'].sum()
+
+figure = px.bar(ventes_produit, x='produit', y='qte', title='Quantités vendues par produit')
+
+figure.write_html('ventes-par-produit.html')
+
+print('ventes-par-produit.html généré avec succès !')
+
+# b. le chiffre d'affaires par produit
+
+données['chiffre_affaires'] = données['prix'] * données['qte']
+
+ca_produit = données.groupby('produit', as_index=False)['chiffre_affaires'].sum()
+
+figure = px.bar(ca_produit, x='produit', y='chiffre_affaires', title="Chiffre d'affaires par produit")
+
+figure.write_html('chiffre-affaires-par-produit.html')
+
+print('chiffre-affaires-par-produit.html généré avec succès !')
